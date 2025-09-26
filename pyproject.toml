@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "setuptools.build_meta"
-requires =    [ "setuptools>=61.2" ]
+requires = [ "setuptools>=61.2" ]
 
 [project]
 name = "openai-whisper"
@@ -21,20 +21,27 @@ classifiers = [
 ]
 dynamic = [ "version" ]
 dependencies = [
-  "more-itertools",
-  "numba",
-  "numpy",
-  "tiktoken",
-  "torch",
-  "tqdm",
+  "more-itertools>=10.5.0",
+  "numba>=0.58.1",
+  "numpy>=1.24.4",
+  "tiktoken>=0.7.0",
+  "torch>=2.0.0",
+  "tqdm>=4.67.1",
   "triton>=2 ; (platform_machine == 'x86_64' and sys_platform == 'linux') or sys_platform == 'linux2'",
 ]
 
 [dependency-groups]
-dev = [ "black", "flake8", "isort", "pytest", "scipy" ]
+dev = [
+    "black>=24.8.0",
+    "flake8>=5.0.4",
+    "isort>=5.13.2",
+    "pytest>=8.3.5",
+    "scipy>=1.10.1",
+    "typer>=0.19.2",
+]
 
 [project.scripts]
-whisper = "whisper.transcribe:cli"
+whisper = "whisper.cli:cli"
 
 [tool.setuptools]
 py-modules = [ "whisper" ]
@@ -54,3 +61,155 @@ profile = "black"
 include_trailing_comma = true
 line_length = 88
 multi_line_output = 3
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = true
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+    "notebooks",
+]
+
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+# Assume Python 3.8
+target-version = "py38"
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`) codes by default.
+# Unlike Flake8, Ruff doesn't enable pycodestyle warnings (`W`) or
+# McCabe complexity (`C901`) by default.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E741", "E203", "E501"]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+# Enable auto-formatting of code examples in docstrings. Markdown,
+# reStructuredText code/literal blocks and doctests are all supported.
+#
+# This is currently disabled by default, but it is planned for this
+# to be opt-out in the future.
+docstring-code-format = false
+
+# Set the line length limit used when formatting code snippets in
+# docstrings.
+#
+# This only has an effect when the `docstring-code-format` setting is
+# enabled.
+docstring-code-line-length = "dynamic"
+
+#notebook = [ "pandas" ]
+#cpu = [ "torch", "torchaudio", "torchvision" ]
+#cuda126 = [ "torch", "torchaudio", "torchvision" ]
+#cuda128 = [ "torch", "torchaudio", "torchvision" ]
+#cuda129 = [ "torch", "torchaudio", "torchvision" ]
+#rocm64 = [ "torch", "torchaudio", "torchvision" ]
+#
+#[tool.uv]
+#default-groups = ["dev"]
+#conflicts = [
+#    [
+#      { group = "cpu" },
+#      { group = "cuda126" },
+#      { group = "cuda128" },
+#      { group = "cuda129" },
+#      { group = "rocm64" }
+#    ],
+#]
+#
+#[tool.uv.dependency-groups]
+#cpu     = {requires-python = ">=3.12"}
+#cuda126 = {requires-python = ">=3.12"}
+#cuda128 = {requires-python = ">=3.12"}
+#cuda129 = {requires-python = ">=3.12"}
+#rocm64  = {requires-python = ">=3.12"}
+
+#[tool.uv.sources]
+#torch = [
+#  { index = "torch-cpu", group = "cpu" },
+#  { index = "torch-cuda12.6", group = "cuda126" },
+#  { index = "torch-cuda12.8", group = "cuda128" },
+#  { index = "torch-cuda12.9", group = "cuda129" },
+#  { index = "torch-rocm6.4", group = "rocm64" },
+#]
+#torchaudio = [
+#  { index = "torch-cpu", group = "cpu" },
+#  { index = "torch-cuda12.6", group = "cuda126" },
+#  { index = "torch-cuda12.8", group = "cuda128" },
+#  { index = "torch-cuda12.9", group = "cuda129" },
+#  { index = "torch-rocm6.4", group = "rocm64" },
+#]
+#torchvision = [
+#  { index = "torch-cpu", group = "cpu" },
+#  { index = "torch-cuda12.6", group = "cuda126" },
+#  { index = "torch-cuda12.8", group = "cuda128" },
+#  { index = "torch-cuda12.9", group = "cuda129" },
+#  { index = "torch-rocm6.4", group = "rocm64" },
+#]
+#
+#[[tool.uv.index]]
+#name = "torch-cpu"
+#url = "https://download.pytorch.org/whl/cpu"
+#
+#[[tool.uv.index]]
+#name = "torch-cuda12.6"
+#url = "https://download.pytorch.org/whl/cu126"
+#
+#[[tool.uv.index]]
+#name = "torch-cuda12.8"
+#url = "https://download.pytorch.org/whl/cu128"
+#
+#[[tool.uv.index]]
+#name = "torch-cuda12.9"
+#url = "https://download.pytorch.org/whl/cu129"
+#
+#[[tool.uv.index]]
+#name = "torch-rocm6.4"
+#url = "https://download.pytorch.org/whl/rocm6.4"

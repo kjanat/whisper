@@ -29,22 +29,21 @@ def remove_symbols_and_diacritics(s: str, keep=""):
     Replace any other markers, symbols, and punctuations with a space,
     and drop any diacritics (category 'Mn' and some manual mappings)
     """
-    return "".join(
-        (
-            c
-            if c in keep
-            else (
-                ADDITIONAL_DIACRITICS[c]
-                if c in ADDITIONAL_DIACRITICS
-                else (
-                    ""
-                    if unicodedata.category(c) == "Mn"
-                    else " " if unicodedata.category(c)[0] in "MSP" else c
-                )
-            )
-        )
-        for c in unicodedata.normalize("NFKD", s)
-    )
+
+    def transform_char(c):
+        if c in keep:
+            return c
+        if c in ADDITIONAL_DIACRITICS:
+            return ADDITIONAL_DIACRITICS[c]
+
+        category = unicodedata.category(c)
+        if category == "Mn":
+            return ""
+        if category[0] in "MSP":
+            return " "
+        return c
+
+    return "".join(transform_char(c) for c in unicodedata.normalize("NFKD", s))
 
 
 def remove_symbols(s: str):

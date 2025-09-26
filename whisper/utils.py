@@ -207,15 +207,19 @@ class SubtitlesWriter(ResultWriter):
                         if last != start:
                             yield last, start, subtitle_text
 
-                        yield start, end, "".join(
-                            [
-                                (
-                                    re.sub(r"^(\s*)(.*)$", r"\1<u>\2</u>", word)
-                                    if j == i
-                                    else word
-                                )
-                                for j, word in enumerate(all_words)
-                            ]
+                        yield (
+                            start,
+                            end,
+                            "".join(
+                                [
+                                    (
+                                        re.sub(r"^(\s*)(.*)$", r"\1<u>\2</u>", word)
+                                        if j == i
+                                        else word
+                                    )
+                                    for j, word in enumerate(all_words)
+                                ]
+                            ),
                         )
                         last = end
                 else:
@@ -308,10 +312,10 @@ def get_writer(
         all_writers = [writer(output_dir) for writer in writers.values()]
 
         def write_all(
-            result: dict, file: TextIO, options: Optional[dict] = None, **kwargs
+            result: dict, audio_path: str, options: Optional[dict] = None, **kwargs
         ):
             for writer in all_writers:
-                writer(result, file, options, **kwargs)
+                writer(result, audio_path, options, **kwargs)
 
         return write_all
 
